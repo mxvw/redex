@@ -1,0 +1,260 @@
+@import url("https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Science Gothic", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  outline: none;
+  border: none;
+}
+
+select {
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+:root {
+  --game-bg: #0f1724;
+  --game-surface: #0b1220;
+  --game-text: #e6eef8;
+  --easy: #2ecc71;
+  --medium: #f1c40f;
+  --hard: #e74c3c;
+  --btn-main: #0ea5a4;
+  --btn-text: #012;
+  --game-border: rgba(255, 255, 255, 0.06);
+  --game-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.game {
+  margin-top: 25px;
+}
+.game_title h1 {
+  width: 100px;
+  color: var(--game-bg);
+  font-size: 40px;
+  line-height: 35px;
+}
+.game_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.game_input {
+  width: 400px;
+  height: 45px;
+  border-radius: 50px;
+  padding: 5px 10px;
+  color: var(--btn-text);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.game_select {
+  width: 100px;
+  height: 45px;
+  border-radius: 50px;
+  padding: 5px;
+  background: var(--game-surface);
+  color: var(--game-text);
+  transition: 0.5s ease;
+}
+.game_select:hover {
+  box-shadow: 0 2px 5px var(--btn-main);
+}
+.game_add {
+  width: 100px;
+  height: 45px;
+  border-radius: 50px;
+  background: var(--game-surface);
+  color: var(--game-text);
+  transition: 0.5s ease;
+}
+.game_add:hover {
+  box-shadow: 0 2px 5px var(--btn-main);
+}
+.game_grid {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+.game_grid .box {
+  background: var(--game-bg);
+  width: 400px;
+  min-height: 300px;
+  padding: 25px;
+}
+.game_grid .box h2 {
+  text-align: center;
+  color: var(--game-text);
+  font-size: 25px;
+}
+.game_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.game_stats {
+  background: var(--game-bg);
+  width: 400px;
+  min-height: 300px;
+  padding: 25px;
+}
+.game_stats h2 {
+  text-align: center;
+  color: var(--game-text);
+  font-size: 25px;
+}
+.game_card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  padding: 0 5px;
+  margin-top: 5px;
+  /* actions */
+}
+.game_card .ui-checkbox {
+  --primary-color: #1677ff;
+  --secondary-color: #fff;
+  --primary-hover-color: #4096ff;
+  --checkbox-diameter: 20px;
+  --checkbox-border-radius: 5px;
+  --checkbox-border-color: #d9d9d9;
+  --checkbox-border-width: 1px;
+  --checkbox-border-style: solid;
+  --checkmark-size: 1.2;
+}
+.game_card .ui-checkbox,
+.game_card .ui-checkbox *,
+.game_card .ui-checkbox *::before,
+.game_card .ui-checkbox *::after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.game_card .ui-checkbox {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: var(--checkbox-diameter);
+  height: var(--checkbox-diameter);
+  border-radius: var(--checkbox-border-radius);
+  background: var(--secondary-color);
+  border: var(--checkbox-border-width) var(--checkbox-border-style) var(--checkbox-border-color);
+  -webkit-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.game_card .ui-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-box-shadow: 0 0 0 calc(var(--checkbox-diameter) / 2.5) var(--primary-color);
+  box-shadow: 0 0 0 calc(var(--checkbox-diameter) / 2.5) var(--primary-color);
+  border-radius: inherit;
+  opacity: 0;
+  -webkit-transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+  -o-transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+  transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+}
+.game_card .ui-checkbox::before {
+  top: 40%;
+  left: 50%;
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 7px;
+  border-right: 2px solid var(--secondary-color);
+  border-bottom: 2px solid var(--secondary-color);
+  -webkit-transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  -ms-transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  opacity: 0;
+  -webkit-transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6), opacity 0.1s;
+  -o-transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6), opacity 0.1s;
+  transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6), opacity 0.1s;
+}
+.game_card .ui-checkbox:hover {
+  border-color: var(--primary-color);
+}
+.game_card .ui-checkbox:checked {
+  background: var(--primary-color);
+  border-color: transparent;
+}
+.game_card .ui-checkbox:checked::before {
+  opacity: 1;
+  -webkit-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+  -ms-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+  transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+  -webkit-transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+  -o-transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+  transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+}
+.game_card .ui-checkbox:active:not(:checked)::after {
+  -webkit-transition: none;
+  -o-transition: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  transition: none;
+  opacity: 1;
+}
+.game_card .title h3 {
+  font-size: 15px;
+  color: var(--game-text);
+}
+.game_card .title p {
+  font-size: 12px;
+  color: #7e7e7e;
+}
+.game_card .select p {
+  color: var(--hard);
+}
+.game_card .delete button {
+  width: 70px;
+  height: 20px;
+  background: var(--btn-main);
+  color: var(--game-surface);
+  transition: 0.5s ease;
+}
+.game_card .delete button:hover {
+  background: var(--game-text);
+  color: var(--btn-main);
+}
+.game_stats .stats_list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.game_stats .stats_list .list {
+  color: var(--game-text);
+  border-bottom: 1px solid var(--btn-text);
+  padding-bottom: 5px;
+}/*# sourceMappingURL=main.css.map */
